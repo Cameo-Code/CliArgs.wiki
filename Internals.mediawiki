@@ -2,3 +2,7 @@ CliArgs is working in the following manner:
 * the description of the command-line arguments needs to be built. The information included - actions that could be specified, keys and if there are any values to be used.
 * The set of the strings is being parsed using the description and populated via '''ICliArgApply''' interface.
 * '''ICliArgApply''' implementation populates the passed data on ParamsEnded() or as it being populated
+==Reflection==
+While it's not required, the convenient way of using CliArgs is by using C# reflections.
+
+The reflection is used for both to build the description (by using the specific Attributes) and well as the type information when applying the values.
