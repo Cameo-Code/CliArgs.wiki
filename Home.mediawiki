@@ -4,8 +4,8 @@ The primary use is the command-line parsing.
 ==How to Use==
 The basic use assumes the use of the reflection for specifying the arguments.
 * set keys, actions and values on the wanted fields and properties.
-* add CliArgs namespace to the uses clause.
-* call CliArgRef.ParseArgs passing the list of arguments.
+* add '''CliArgs''' namespace to the uses clause.
+* call '''CliArgRef.ParseArgs''' passing the list of arguments.
 After that the value marked as the command-line arguments are ready use
 ===Example===
  using System;
