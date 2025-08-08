@@ -8,3 +8,69 @@ The basic use assumes the use of the reflection for specifying the arguments.
 * call CliArgRef.ParseArgs passing the list of arguments.
 After that the value marked as the command-line arguments are ready use
 ===Example===
+ using System;
+ using CliArgs;
+ 
+ namespace CliArgsTest
+ {
+    class Program
+    {
+        [CliShort("w")]
+        [CliFull("world")]
+        [CliHelp("the value to be printed right after hello. Default is \"world\"")]
+        static string world = "world";
+ 
+        [CliShort("d")]
+        [CliFull("debug")]
+        [CliHelp("provide debug output")]
+        static bool debug;
+ 
+        [CliValue]
+        static string[] others;
+        static void Main(string[] args)
+        {
+            CliArgRef.ParseArgs(args);
+            if (args.Length == 0)
+            {
+                CliArgRef.PrintHelp();
+                return;
+            }
+ 
+            if (debug) Console.WriteLine("debug mode is enabled");
+ 
+            Console.WriteLine($"hello {world}");
+            if (others != null)
+            {
+                foreach (var v in others)
+                    Console.WriteLine(v);
+            }
+        }
+    }
+ }
+The example declares two keys to be used and any number of values.
+Calling the example with the following arguments:
+  sample -w cliargs
+will produce
+  hello cliargs
+
+The following arguments
+  sample -d 
+will result with: 
+ debug mode is enabled
+ hello world
+
+The passed values are simply printed out separately on each line
+  sample aaa "bbb and ccc" the_last one
+as such: 
+ hello world
+ sample
+ aaa
+ bbb and ccc
+ the_last
+ one
+
+and passing no arguments :
+  sample
+will result with the help message
+  -d [--debug]    : provide debug output
+  -w [--world] ARG: the value to be printed right after hello. Default is "world"
