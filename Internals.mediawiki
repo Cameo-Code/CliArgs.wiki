@@ -6,3 +6,12 @@ CliArgs is working in the following manner:
 While it's not required, the convenient way of using CliArgs is by using C# reflections.
 
 The reflection is used for both to build the description (by using the specific Attributes) and well as the type information when applying the values.
+
+===Description via Reflection===
+The following attributes are used to mark the fields and properties in order to build the description:
+* CliAction - the field indicating that the action information should be populated here.
+* CliFull - the full key name
+* CliShort - the short key name
+* CliValue - identified the field should be used as a value. Thus either the index of the value needs to be specified. OR if non specified, the field would be used for "reminder" of the all values. Obviously it's expected that the field would be a list or an array. Something capable of holding multiple values.
+* CliHelp - the help text to be printed. 
+
